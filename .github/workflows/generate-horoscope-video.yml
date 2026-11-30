@@ -114,12 +114,10 @@ jobs:
           
           # Show first 10 chars and length for debug
           API_KEY="${{ secrets.GOOGLE_AI_API_KEY }}"
-          KEY_PREFIX="${API_KEY:0:10}"
           KEY_LENGTH=${#API_KEY}
           
           echo "✅ GOOGLE_AI_API_KEY found"
           echo "   Length: $KEY_LENGTH chars"
-          echo "   Prefix (first 10 chars): $KEY_PREFIX..."
           
           # Validate key is not too short
           if [ $KEY_LENGTH -lt 20 ]; then
@@ -134,8 +132,7 @@ jobs:
             echo "⚠️  PIXABAY_API_KEY not set (optional, will use fallback)"
           else
             PIXABAY_KEY="${{ secrets.PIXABAY_API_KEY }}"
-            PIXABAY_PREFIX="${PIXABAY_KEY:0:10}"
-            echo "✅ PIXABAY_API_KEY found (prefix: $PIXABAY_PREFIX...)"
+            echo "✅ PIXABAY_API_KEY found"
           fi
       
       - name: Generate Content (Script → TTS → Video with ModelRouter)
@@ -169,8 +166,7 @@ jobs:
           print(f"DATE: {target_date}")
           
           if api_key:
-              key_preview = api_key[:10] + "..." + api_key[-4:]
-              print(f"GOOGLE_AI_API_KEY: {key_preview} ({len(api_key)} chars)")
+              print("GOOGLE_AI_API_KEY: configured")
           else:
               print(f"GOOGLE_AI_API_KEY: NOT SET (❌)")
           
@@ -183,20 +179,16 @@ jobs:
               sys.exit(1)
           
           if len(api_key) < 20:
-              key_preview = api_key[:10] + "..."
               print(f"\n❌ ERROR: API key appears to be invalid")
               print(f"   Length: {len(api_key)} chars (minimum required: 20)")
-              print(f"   Prefix: {key_preview}")
               print(f"   Possible issues:")
               print(f"   - Key is truncated or corrupted")
               print(f"   - GitHub secret was not saved correctly")
               print(f"   - Secret name is wrong (case-sensitive!)")
               sys.exit(1)
           
-          key_preview = api_key[:10] + "..." + api_key[-4:]
           print(f"\n✅ API key validated")
           print(f"   Length: {len(api_key)} chars")
-          print(f"   Prefix: {key_preview}")
           
           print(f"\n" + "="*70)
           print(f"🎬 HOROSCOPE VIDEO GENERATION")
@@ -398,7 +390,6 @@ jobs:
           
           print("📡 Telegram sender initialized")
           print(f"   Chat ID: {chat_id}")
-          print(f"   Token: {telegram_token[:10]}...")
           
           # Prepare message
           if status == "success":
