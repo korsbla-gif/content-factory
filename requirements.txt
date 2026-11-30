@@ -11,7 +11,7 @@ pydub==0.25.1
 # Part 3: Video Renderer (moviepy) - FIXED VERSIONS
 moviepy==1.0.3
 imageio==2.28.1
-imageio-ffmpeg==0.4.10
+imageio-ffmpeg==0.4.9
 Pillow==10.2.0
 numpy==1.26.4
 
